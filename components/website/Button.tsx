@@ -1,4 +1,7 @@
-import { ReactNode, ButtonHTMLAttributes } from "react";
+"use client";
+
+import { ReactNode, ButtonHTMLAttributes, useEffect, useRef } from "react";
+import { gsap } from "gsap";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode;
@@ -18,12 +21,13 @@ export default function Button({
   arrowDirection = "up-right",
   ...props
 }: ButtonProps) {
-  const baseClasses = "inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed group";
+  const baseClasses =
+    "inline-flex items-center justify-center font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
   
   const variantClasses = {
-    primary: "bg-black text-white hover:bg-gray-800 focus:ring-black rounded-full",
-    secondary: "bg-white text-black border border-black hover:bg-gray-50 focus:ring-black rounded-full",
-    icon: "bg-black text-white hover:bg-gray-800 focus:ring-black rounded-full aspect-square -ml-3",
+    primary: "bg-black text-white rounded-full",
+    secondary: "bg-white text-black rounded-full",
+    icon: "bg-black text-white rounded-full aspect-square -ml-3",
   };
   
   const sizeClasses = {
@@ -41,28 +45,89 @@ export default function Button({
     ? `${sizeClasses.icon[size]} p-0`
     : sizeClasses[size];
   const gapClass = showArrow ? "gap-2" : "";
+
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const topTextRef = useRef<HTMLSpanElement | null>(null);
+  const bottomTextRef = useRef<HTMLSpanElement | null>(null);
+  const arrowRef = useRef<SVGSVGElement | null>(null);
+  const hoverTimeline = useRef<gsap.core.Timeline | null>(null);
+
+  useEffect(() => {
+    if (!buttonRef.current || !topTextRef.current || !bottomTextRef.current) return;
+
+    const ctx = gsap.context(() => {
+      // Initial state
+      gsap.set(bottomTextRef.current, { y: 50 });
+      gsap.set(topTextRef.current, { y: 0 });
+      if (arrowRef.current) {
+        gsap.set(arrowRef.current, { rotate: 0, transformOrigin: "50% 50%" });
+      }
+
+      hoverTimeline.current = gsap.timeline({ paused: true })
+        .to(
+          topTextRef.current,
+          {
+            y: -50,
+            duration: 0.35,
+            ease: "power3.out",
+          },
+          0
+        )
+        .to(
+          bottomTextRef.current,
+          {
+            y: 0,
+            duration: 0.35,
+            ease: "power3.out",
+          },
+          0
+        )
+        .to(
+          arrowRef.current,
+          {
+            rotate: 45,
+            duration: 0.35,
+            ease: "power3.out",
+          },
+          0
+        );
+    }, buttonRef);
+
+    return () => {
+      ctx.revert();
+    };
+  }, []);
   
   return (
     <button
+      ref={buttonRef}
       className={`${baseClasses} ${variantClasses[variant]} ${finalSizeClasses} ${gapClass} ${className}`}
+      onMouseEnter={() => hoverTimeline.current?.play()}
+      onMouseLeave={() => hoverTimeline.current?.reverse()}
       {...props}
     >
-      <span className="relative inline-block overflow-hidden">
-        {/* Top text: current to y-50 on hover */}
-        <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
-          {children}
+      {variant === "icon" ? (
+        <span>{children}</span>
+      ) : (
+        <span className="relative inline-block overflow-hidden">
+          <span ref={topTextRef} className="block">
+            {children}
+          </span>
+          <span
+            ref={bottomTextRef}
+            className="block absolute left-0 top-0"
+          >
+            {children}
+          </span>
         </span>
-        {/* Bottom text: y50 to current on hover */}
-        <span className="absolute left-0 top-0 block translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0">
-          {children}
-        </span>
-      </span>
+      )}
       {showArrow && (
-        <span className="inline-flex items-center justify-center transform transition-transform duration-300 ease-out group-hover:rotate-45">
+        <span className="inline-flex items-center justify-center">
           <svg
             xmlns="http://www.w3.org/2000/svg"
+            ref={arrowRef}
             viewBox="0 -960 960 960"
-            className="w-5 h-5"
+            className="w-5 h-5 origin-center"
           >
             <path d="M246.67-244 200-290.67l402.67-402.66H236V-760h480v480h-66.67v-366.67L246.67-244Z" />
           </svg>

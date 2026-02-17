@@ -14,67 +14,17 @@ import type { HomeContent } from "@/app/HomeContent";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const HighlightIcon = ({
-  icon,
-}: {
-  icon: "location" | "check" | "compass" | "map" | "star";
-}) => {
-  const cls = "w-5 h-5 shrink-0 text-gray-500";
-  if (icon === "location" || icon === "map") {
-    return (
-      <svg
-        className={cls}
-        viewBox="0 -960 960 960"
-        fill="currentColor"
-        aria-hidden
-      >
-        <path d="M480.06-486.67q30.27 0 51.77-21.56 21.5-21.55 21.5-51.83 0-30.27-21.56-51.77-21.55-21.5-51.83-21.5-30.27 0-51.77 21.56-21.5 21.55-21.5 51.83 0 30.27 21.56 51.77 21.55 21.5 51.83 21.5ZM480-168q129.33-118 191.33-214.17 62-96.16 62-169.83 0-114.86-73.36-188.1-73.36-73.23-179.97-73.23T300.03-740.1q-73.36 73.24-73.36 188.1 0 73.67 63 169.83Q352.67-286 480-168Z" />
-      </svg>
-    );
-  }
-  if (icon === "check") {
-    return (
-      <svg
-        className={cls}
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={2}
-        aria-hidden
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-      </svg>
-    );
-  }
-  if (icon === "star") {
-    return (
-      <svg
-        className={cls}
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        aria-hidden
-      >
-        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-      </svg>
-    );
-  }
-  return (
-    <svg
-      className={cls}
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2}
-      aria-hidden
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"
-      />
-    </svg>
-  );
-};
+const HighlightIcon = ({ iconSrc }: { iconSrc: string }) => (
+  <Image
+    src={iconSrc}
+    alt=""
+    width={20}
+    height={20}
+    className="w-5 h-5 shrink-0 invert opacity-70"
+    aria-hidden
+    unoptimized
+  />
+);
 
 type TestimonialsProps = {
   content: HomeContent["testimonials"];
@@ -224,7 +174,7 @@ export default function Testimonials({ content }: TestimonialsProps) {
                     key={i}
                     className="flex items-start gap-3 text-gray-600"
                   >
-                    <HighlightIcon icon={h.icon} />
+                    <HighlightIcon iconSrc={h.iconSrc} />
                     <p className="font-normal text-base text-gray-600">
                       {h.text}
                     </p>

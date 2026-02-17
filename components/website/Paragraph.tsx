@@ -54,11 +54,10 @@ export default function Paragraph({
           lineHeight: lineHeightValue,
           letterSpacing: letterSpacing,
           fontWeight: fontWeight,
-          textAlign: "justify",
+          textAlign: "left",
         }}
         className={`${isResponsive ? componentId : ""} ${className}`}
       >
-        {"\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0"}
         {children}
       </p>
     </>

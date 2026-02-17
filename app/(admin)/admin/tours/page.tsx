@@ -1,43 +1,31 @@
 import Link from "next/link";
 import { AdminTable, type AdminTableColumn } from "@/components/admin/AdminTable";
 import { AdminButton } from "@/components/admin/AdminButton";
+import { tourContent, getTourSlug } from "@/app/content";
 
 type TourRow = {
   id: string;
-  name: string;
+  title: string;
   duration: string;
-  priceFrom: string;
+  price: string;
   status: "Draft" | "Published";
 };
 
-const MOCK_TOURS: TourRow[] = [
-  {
-    id: "1",
-    name: "3-Day Sahara Desert Escape",
-    duration: "3 days",
-    priceFrom: "$399",
-    status: "Published",
-  },
-  {
-    id: "2",
-    name: "Sunrise Hot Air Balloon Over Marrakech",
-    duration: "1 day",
-    priceFrom: "$199",
-    status: "Draft",
-  },
-  {
-    id: "3",
-    name: "7-Day Morocco Highlights",
-    duration: "7 days",
-    priceFrom: "$1,299",
-    status: "Published",
-  },
-];
+/** Build list from same source as public tour pages; id = slug for edit prefill. */
+function getTourRows(): TourRow[] {
+  return tourContent.tourExperience.tours.map((t) => ({
+    id: getTourSlug(t.card.title),
+    title: t.card.title,
+    duration: t.card.duration,
+    price: `$${t.card.price}`,
+    status: "Published" as const,
+  }));
+}
 
 const COLUMNS: AdminTableColumn<TourRow>[] = [
-  { key: "name", header: "Tour name" },
+  { key: "title", header: "Tour title" },
   { key: "duration", header: "Duration" },
-  { key: "priceFrom", header: "Price from" },
+  { key: "price", header: "Price" },
   {
     key: "status",
     header: "Status",
@@ -69,6 +57,8 @@ const COLUMNS: AdminTableColumn<TourRow>[] = [
 ];
 
 export default function AdminToursPage() {
+  const tours = getTourRows();
+
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
@@ -76,8 +66,7 @@ export default function AdminToursPage() {
           + New tour
         </AdminButton>
       </div>
-      <AdminTable columns={COLUMNS} data={MOCK_TOURS} />
+      <AdminTable columns={COLUMNS} data={tours} />
     </div>
   );
 }
-

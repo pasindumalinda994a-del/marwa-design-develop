@@ -156,8 +156,8 @@ export default function Ready({ content }: ReadyProps) {
               {ready.label}
             </Label>
 
-            <div className="flex-1 text-left md:text-right w-full">
-              <H2Secondary textAlign="right">
+            <div className="flex-1 text-left w-full ml-4 md:ml-48">
+              <H2Secondary textAlign="left">
                 {headingLines.map((line, i) => (
                   <span key={i}>
                     {line}

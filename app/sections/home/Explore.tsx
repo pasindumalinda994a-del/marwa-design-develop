@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { Label, Button, Arrow } from "@/components/website";
+import { Label, Button, Arrow, Paragraph } from "@/components/website";
 import type { HomeContent } from "@/app/HomeContent";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,6 +14,7 @@ type ExploreProps = {
 export default function Explore({ content }: ExploreProps) {
   const explore = content;
   const headingLines = explore.heading.split("\n");
+  const paragraphLines = explore.paragraph.split("\n");
   const sectionRef = useRef<HTMLElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const ctaRef = useRef<HTMLDivElement | null>(null);
@@ -185,7 +186,7 @@ export default function Explore({ content }: ExploreProps) {
                   <div className="absolute top-4 left-4 z-10">
                     <Label
                       variant="outline"
-                      className="bg-white/90 backdrop-blur-sm border-gray-300"
+                      className="bg-white/10 backdrop-blur-sm text-white"
                     >
                       {explore.naturePathLabel}
                     </Label>
@@ -193,18 +194,14 @@ export default function Explore({ content }: ExploreProps) {
                 </div>
 
                 <div ref={paragraphRef}>
-                  <p
-                    className="text-gray-700 text-[1rem]"
-                    style={{
-                      lineHeight: 1.25,
-                      letterSpacing: "0em",
-                      fontWeight: 500,
-                      textAlign: "justify",
-                    }}
-                  >
-                    {"\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0"}
-                    {explore.paragraph}
-                  </p>
+                  <Paragraph className="text-gray-700">
+                    {paragraphLines.map((line, i) => (
+                      <span key={i}>
+                        {line}
+                        {i < paragraphLines.length - 1 && <br />}
+                      </span>
+                    ))}
+                  </Paragraph>
                 </div>
               </div>
             </div>

@@ -55,6 +55,7 @@ export default function H2Primary({
           letterSpacing: letterSpacing,
           fontFamily: 'var(--font-satoshi), system-ui, -apple-system, sans-serif',
           fontWeight: fontWeight,
+          textAlign: "left",
         }}
         className={`${isResponsive ? componentId : ""} ${className}`}
       >

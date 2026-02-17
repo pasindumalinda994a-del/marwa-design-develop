@@ -63,6 +63,7 @@ export default function H1Secondary({
           fontFamily:
             "var(--font-satoshi), system-ui, -apple-system, sans-serif",
           fontWeight: fontWeight,
+          textAlign: "left",
         }}
         className={`${isResponsive ? componentId : ""} ${className}`}
       >

@@ -16,7 +16,7 @@ export default function H2Secondary({
   lineHeight = 1.0,
   letterSpacing = "-0.05em",
   fontWeight = "500", // Medium weight (Satoshi doesn't have 600)
-  textAlign = "justify",
+  textAlign = "left",
   className = "",
 }: H2SecondaryProps) {
   const lineHeightValue = typeof lineHeight === "number" ? lineHeight.toString() : lineHeight;

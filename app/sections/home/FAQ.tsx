@@ -108,8 +108,8 @@ export default function FAQ({ content }: FAQProps) {
               {label}
             </Label>
 
-            <div className="flex-1 text-right">
-              <H2Secondary textAlign="right">
+            <div className="flex-1 text-left ml-4 md:ml-48">
+              <H2Secondary textAlign="left">
                 {headingLines.map((line, i) => (
                   <span key={i}>
                     {line}
@@ -134,7 +134,7 @@ export default function FAQ({ content }: FAQProps) {
               sizes="(max-width: 768px) 100vw, 33vw"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-transparent z-[5]" />
-            <div className="absolute bottom-5 left-5 z-10 text-white max-w-[80%]">
+            <div className="absolute top-5 left-5 z-10 text-white max-w-[80%] text-left">
               <h3 className="font-bold text-xl mb-2">{prompt.title}</h3>
               <p className="text-white text-base font-medium">
                 {promptLines.map((line, i) => (

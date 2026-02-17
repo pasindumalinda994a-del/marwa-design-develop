@@ -6,7 +6,7 @@
 
 export const homeContent = {
   header: {
-    logo: "Marwa",
+    logo: "Sri Lanka",
     basedIn: "Based in:",
     region: "Sri Lanka",
     nav: {
@@ -38,7 +38,7 @@ export const homeContent = {
     cta: "Start Your Trip",
     naturePathLabel: "Nature Path",
     paragraph:
-      "Every route reveals new stories, from green\nhills to golden beaches waiting to be explored.",
+      "Every route reveals new stories, from green hills to golden\nbeaches waiting to be explored.",
   },
 
   experience: {
@@ -145,9 +145,9 @@ export const homeContent = {
     rating: "4.9",
     reviewCount: "Based on 280+ verified traveler reviews",
     highlights: [
-      { icon: "map", text: "56+ journeys completed" },
-      { icon: "check", text: "100% trusted routes" },
-      { icon: "star", text: "Certified local guides" },
+      { iconSrc: "/icons/route.svg", text: "56+ journeys completed" },
+      { iconSrc: "/icons/private.svg", text: "100% trusted routes" },
+      { iconSrc: "/icons/location.svg", text: "Certified local guides" },
     ],
     ctaText: "Ready to plan your own journey?",
     cta: "Plan Your Trip",
@@ -234,7 +234,7 @@ export const homeContent = {
     label: "Blog",
     heading: {
       line1: "Travel Stories from",
-      line2: "Marwa Travel",
+      line2: "Sri Lanka Travel",
     },
     cta: "See All Articles",
     items: [
@@ -260,7 +260,7 @@ export const homeContent = {
   },
 
   footer: {
-    logo: "Marwa",
+    logo: "Sri Lanka",
     tagline:
       "Discover Sri Lanka through journeys that\nstay in your stories long after you return.",
     navigationLinks: ["Home", "Tours", "About", "Blog", "Gallery"],
